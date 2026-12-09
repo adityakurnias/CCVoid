@@ -1,0 +1,39 @@
+# Template file for 'ardia'
+pkgname=ardia
+version=0.2.50
+revision=1
+archs="x86_64"
+wrksrc="ardia"
+depends="glib nspr nss atk at-spi2-atk at-spi2-core dbus-libs libcups expat
+ libX11 libxcb libXcomposite libXdamage libXext libXfixes libXrandr
+ libxkbcommon libgbm cairo pango eudev-libudev alsa-lib libgcc
+ gtk+3 mesa mesa-dri libsecret libpulseaudio libpipewire
+ polkit xdg-utils hicolor-icon-theme liberation-fonts-ttf curl openssl"
+short_desc="Chromium-based browser with Arc-style sidebar and Dia-like polish"
+maintainer="Kurnias <adityakurnia@proton.me>"
+license="GPL-3.0-only"
+homepage="https://ardia.dev"
+changelog="https://ardia.dev/release-notes"
+distfiles="https://github.com/ardia-browser/ardia/releases/download/v${version}/Ardia-${version}-linux-x64.tar.xz"
+checksum=e44244d15dbcb0beba9e4b56c7612964c7abb131c8bfc85cdbe624250ba2f283
+
+nostrip=yes
+noverifyrdeps=yes
+noshlibprovides=yes
+
+do_install() {
+	# Upstream's own installer, the same one its Arch PKGBUILD uses.
+	# It puts the browser in /usr/lib/ardia, a launcher in /usr/bin/ardia,
+	# the .desktop entries, the icon and the polkit policy under DESTDIR.
+	./install.sh --prefix /usr --destdir "${DESTDIR}"
+
+	# Chromium's setuid sandbox helper (install.sh only does this as real root).
+	chmod 4755 "${DESTDIR}/usr/lib/ardia/chrome-sandbox"
+
+	# Ardia's built-in updater would run as root through pkexec and overwrite
+	# files owned by xbps. Drop its polkit action so it reports itself as
+	# unsupported here; updates come from xbps. Keep the "reauthenticate"
+	# action, which guards saved passwords and cards.
+	sed -i '/<action id="dev.ardia.linux.update">/,/<\/action>/d' \
+		"${DESTDIR}/usr/share/polkit-1/actions/dev.ardia.linux.policy"
+}
