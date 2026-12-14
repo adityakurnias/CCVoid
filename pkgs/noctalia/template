@@ -1,7 +1,7 @@
 # Template file for 'noctalia'
 pkgname=noctalia
-version=5.6.0
-revision=2
+version=5.7.0
+revision=1
 archs="x86_64* aarch64*"
 build_style=meson
 configure_args="-Dtests=disabled -Dnative_optimizations=false"
@@ -21,7 +21,7 @@ license="MIT"
 homepage="https://github.com/noctalia-dev/noctalia"
 changelog="https://github.com/noctalia-dev/noctalia/releases"
 distfiles="https://github.com/noctalia-dev/noctalia/releases/download/v${version}/noctalia-latest.tar.gz"
-checksum=13389cfe443dcb1c0af351b0826df762b08cccabeeea9d6daf7ed1bfb2e7c855
+checksum=9e5416a4a186be81f31cbff56f52e1131dff7fcd7a6a11e31e201279d015adc6
 
 # jemalloc is glibc-only (upstream PACKAGING.md); musl must disable it.
 if [ "$XBPS_TARGET_LIBC" = "glibc" ]; then
