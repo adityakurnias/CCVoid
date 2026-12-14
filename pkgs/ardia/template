@@ -1,6 +1,6 @@
 # Template file for 'ardia'
 pkgname=ardia
-version=0.2.50
+version=0.2.51
 revision=1
 archs="x86_64"
 wrksrc="ardia"
@@ -15,7 +15,7 @@ license="GPL-3.0-only"
 homepage="https://ardia.dev"
 changelog="https://ardia.dev/release-notes"
 distfiles="https://github.com/ardia-browser/ardia/releases/download/v${version}/Ardia-${version}-linux-x64.tar.xz"
-checksum=e44244d15dbcb0beba9e4b56c7612964c7abb131c8bfc85cdbe624250ba2f283
+checksum=fa6aefa51ff6bab3ed9955c96435d95367622e8c0c9746675f9e15fbf7658a48
 
 nostrip=yes
 noverifyrdeps=yes

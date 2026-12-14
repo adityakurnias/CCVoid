@@ -220,6 +220,12 @@
       font-size: .85rem;
     }
 
+    .notes {
+        margin-top: .7rem;
+        color: var(--muted);
+        font-size: .85rem;
+    }
+
     footer {
       margin-top: 3rem;
       padding: 1rem;
@@ -286,6 +292,9 @@
       <tbody id="rows"></tbody>
     </table>
     <div class="count" id="count"></div>
+    <p class="notes">
+        <span style="color: rgba(255, 0, 0, 0.6);">*</span> Zen is no longer maintained because I'm now using Ardia; open an issue if you'd like it updated. Last update is 1.26b.
+    </p>
   </main>
 
   <footer>Not officially affiliated with Void Linux.</footer>
@@ -308,7 +317,7 @@
           <td class="hide-sm">${p.homepage ? `<a href="${esc(p.homepage)}" target="_blank" rel="noopener">${esc(p.homepage)}</a>` : "—"}</td>
           <td class="hide-sm">${esc(p.desc || "")}</td>
         </tr>`).join("") : `<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--muted)">No packages found.</td></tr>`;
-
+      
       document.getElementById("count").textContent = `${filtered.length} package${filtered.length !== 1 ? 's' : ''}`;
     }
 
