@@ -1,12 +1,13 @@
 # Template file for 'ardia'
 pkgname=ardia
-version=0.2.51
+version=0.2.52pre7
 revision=1
+_tag="${version/pre/-nightly.}"
 archs="x86_64"
 wrksrc="ardia"
 depends="glib nspr nss atk at-spi2-atk at-spi2-core dbus-libs libcups expat
  libX11 libxcb libXcomposite libXdamage libXext libXfixes libXrandr
- libxkbcommon libgbm cairo pango eudev-libudev alsa-lib libgcc
+ libxkbcommon libxkbcommon-x11 wayland libgbm cairo pango eudev-libudev alsa-lib libgcc
  gtk+3 mesa mesa-dri libsecret libpulseaudio libpipewire
  polkit xdg-utils hicolor-icon-theme liberation-fonts-ttf curl openssl"
 short_desc="Chromium-based browser with Arc-style sidebar and Dia-like polish"
@@ -14,8 +15,8 @@ maintainer="Kurnias <adityakurnia@proton.me>"
 license="GPL-3.0-only"
 homepage="https://ardia.dev"
 changelog="https://ardia.dev/release-notes"
-distfiles="https://github.com/ardia-browser/ardia/releases/download/v${version}/Ardia-${version}-linux-x64.tar.xz"
-checksum=fa6aefa51ff6bab3ed9955c96435d95367622e8c0c9746675f9e15fbf7658a48
+distfiles="https://github.com/ardia-browser/ardia/releases/download/v${_tag}/Ardia-${_tag}-linux-x64.tar.xz"
+checksum=6c6c37a574a2390130203f134cd062f72d5231c4b1b6afceebbf2b7141ee3927
 
 nostrip=yes
 noverifyrdeps=yes
